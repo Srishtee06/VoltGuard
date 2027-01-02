@@ -55,7 +55,12 @@ function IsometricTotemPole({ x, y }: { x: number; y: number }) {
       {/* Pale blue right face */}
       <polygon points="12,10 22,4 22,42 12,48" fill="#E8EEF9" stroke="#DCE3F2" strokeWidth="1" />
       {/* Emerald top cap */}
-      <polygon points="0,4 10,-2 22,4 12,10" fill="#16C762" />
+      <polygon points="0,4 10,-2 22,4 12,10" fill="#18F24B" />
+      {/* Tiny crisp VoltGuard split-V bolt on pole top */}
+      <g transform="translate(3, 8) scale(0.1)">
+        <path d="M 8 23 L 31 23 L 40 52 L 34 59 L 44 83 L 35 83 Z" fill="#050806" />
+        <path d="M 65 23 L 92 23 L 64 51 L 78 51 L 47 84 L 54 57 L 42 57 Z" fill="#050806" />
+      </g>
       {/* Vertical crisp VoltGuard branding on pole matching Screenshot 4 */}
       <text
         x="6"

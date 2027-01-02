@@ -16,6 +16,7 @@ import {
   Truck,
   Wallet,
 } from "lucide-react";
+import { RoadsScrollDeck } from "./RoadsScrollDeck";
 
 type PersonaKey = "DRIVERS" | "PARTNERS" | "FLEET";
 
@@ -124,44 +125,6 @@ const PERSONAS: Record<
   },
 };
 
-const STORY_CARDS: {
-  key: PersonaKey;
-  title: string;
-  subtitle: string;
-  image: string;
-  alt: string;
-  href: string;
-  cta: string;
-}[] = [
-  {
-    key: "DRIVERS",
-    title: "Drivers & Riders",
-    subtitle: "Swap in 2 minutes, save up to 40% upfront, and get auto-rerouted around downtime.",
-    image: "/images/drivers-swap.jpg",
-    alt: "Drivers completing a 2-minute battery swap",
-    href: "/console",
-    cta: "View Driver Shield",
-  },
-  {
-    key: "PARTNERS",
-    title: "Station Partners",
-    subtitle: "Grow monthly storefront income with zero-guesswork Hindi voice guided station ops.",
-    image: "/images/partner-store.jpg",
-    alt: "Station partner Smartpreneur storefront",
-    href: "/partner",
-    cta: "Open Partner App",
-  },
-  {
-    key: "FLEET",
-    title: "Technicians & Ops",
-    subtitle: "XGBoost root-cause diagnosis, Parts-in-Bag kits, and 54V / 18A verified closures.",
-    image: "/images/fleet-tech.jpg",
-    alt: "EV technician inspecting battery swap cabinet",
-    href: "/console",
-    cta: "Launch Console",
-  },
-];
-
 export function LandingEcosystemSection() {
   const [persona, setPersona] = useState<PersonaKey>("DRIVERS");
   const [fleetSize, setFleetSize] = useState(40);
@@ -175,52 +138,8 @@ export function LandingEcosystemSection() {
 
   return (
     <div className="space-y-20">
-      {/* 3-Column Illustrated People & World Cards */}
-      <section className="space-y-8">
-        <div className="text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-600">
-            Meet the Network
-          </span>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Designed Around Real People on India&apos;s Roads
-          </h2>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-3">
-          {STORY_CARDS.map((card) => (
-            <div
-              key={card.key}
-              className="group flex flex-col overflow-hidden rounded-3xl border border-[#E2E8E5] bg-white shadow-[0_8px_30px_-14px_rgba(15,23,42,0.08)] transition hover:-translate-y-1 hover:border-emerald-200 hover:shadow-[0_18px_42px_-16px_rgba(34,197,94,0.22)]"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-white p-2">
-                <img
-                  src={card.image}
-                  alt={card.alt}
-                  className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.04]"
-                />
-              </div>
-              <div className="flex flex-1 flex-col justify-between p-5">
-                <div>
-                  <h3 className="text-lg font-bold tracking-tight text-slate-900">
-                    {card.title}
-                  </h3>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600">
-                    {card.subtitle}
-                  </p>
-                </div>
-                <Link
-                  href={card.href}
-                  onClick={() => setPersona(card.key)}
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800"
-                >
-                  {card.cta}
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Scroll-Triggered 3D Cascading People & World Deck */}
+      <RoadsScrollDeck onSelectPersona={setPersona} />
 
       {/* Interactive 3-Sided Ecosystem Deep-Dive with Illustration */}
       <section id="ecosystem" className="scroll-mt-28">

@@ -18,7 +18,7 @@ import { Navbar } from "@/components/Navbar";
 import { LandingDashboardPreview } from "@/components/LandingDashboardPreview";
 import { LandingEcosystemSection } from "@/components/LandingEcosystemSection";
 import { ScrollJourneySection } from "@/components/ScrollJourneySection";
-import { BrandMark } from "@/components/BrandMark";
+import { BrandMark, VoltGuardLogoIcon } from "@/components/BrandMark";
 
 const NETWORK_STATS = [
   { value: "100M+", label: "Battery Swaps Completed" },
@@ -71,21 +71,6 @@ const FEATURES = [
     tone: "text-emerald-700 bg-emerald-50 border-emerald-200/70",
   },
 ];
-
-function HeroTotemPole({ className }: { className: string }) {
-  return (
-    <div
-      className={`pointer-events-none hidden md:flex flex-col items-center ${className}`}
-      aria-hidden="true"
-    >
-      <div className="flex h-20 w-7 items-center justify-center rounded-sm border border-[#D8E1F2] bg-white shadow-[0_8px_20px_rgba(13,37,168,0.14)] border-t-4 border-t-[#16C762]">
-        <span className="-rotate-90 whitespace-nowrap text-[8px] font-extrabold tracking-wide text-[#0D25A8]">
-          VoltGuard
-        </span>
-      </div>
-    </div>
-  );
-}
 
 export default function LandingPage() {
   const [heroParallax, setHeroParallax] = useState(0);
@@ -165,20 +150,30 @@ export default function LandingPage() {
               className="vg-world-blend h-full w-full object-cover"
             />
 
-            {/* Crisp "VoltGuard" Sign Directly on Top of the HQ Building Roof (matching Screenshot 1!) */}
+            {/* Crisp "VoltGuard" Sign Directly on Top of the HQ Building Roof */}
             <div
               className="pointer-events-none hidden sm:flex items-center gap-1.5 rounded-md bg-white/95 px-2.5 py-1 shadow-[0_6px_18px_rgba(13,37,168,0.18)] border border-[#DCE3F2] absolute left-[46%] top-[19%] -translate-x-1/2"
               style={{ transform: "translate(-50%, 0) rotate(-14deg) skewX(18deg)" }}
             >
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#16C762]" />
+              <VoltGuardLogoIcon size={15} />
               <span className="text-[11px] font-extrabold tracking-tight text-[#0D25A8]">
                 VoltGuard
               </span>
             </div>
 
-            {/* White Vertical Isometric "VoltGuard" Totem Poles Beside Swap Kiosks (matching Screenshot 4!) */}
-            <HeroTotemPole className="absolute left-[18%] top-[43%]" />
-            <HeroTotemPole className="absolute right-[38%] bottom-[27%]" />
+            {/* White Vertical Isometric "VoltGuard" Totem Poles with Official Logo */}
+            <div className="pointer-events-none hidden md:flex h-24 w-8 flex-col items-center justify-center gap-2 rounded-sm border border-[#D8E1F2] bg-white shadow-[0_8px_20px_rgba(13,37,168,0.14)] border-t-4 border-t-[#18F24B] py-1.5 absolute left-[18%] top-[43%]">
+              <VoltGuardLogoIcon size={15} />
+              <span className="-rotate-90 whitespace-nowrap text-[7.5px] font-extrabold tracking-wide text-[#0D25A8] mt-3">
+                VoltGuard
+              </span>
+            </div>
+            <div className="pointer-events-none hidden md:flex h-24 w-8 flex-col items-center justify-center gap-2 rounded-sm border border-[#D8E1F2] bg-white shadow-[0_8px_20px_rgba(13,37,168,0.14)] border-t-4 border-t-[#18F24B] py-1.5 absolute right-[38%] bottom-[27%]">
+              <VoltGuardLogoIcon size={15} />
+              <span className="-rotate-90 whitespace-nowrap text-[7.5px] font-extrabold tracking-wide text-[#0D25A8] mt-3">
+                VoltGuard
+              </span>
+            </div>
 
             {/* Crisp Interactive Callouts over 3D City */}
             <Link

@@ -23,6 +23,7 @@ import {
   X,
 } from "lucide-react";
 import { BatteryCabinetGraphic } from "@/components/BatteryCabinetGraphic";
+import { VoltGuardLogoIcon } from "@/components/BrandMark";
 import { LightMapCanvas } from "@/components/LightMapCanvas";
 import { OpsChatPanel } from "@/components/OpsChatPanel";
 import { PartnerMobileCard } from "@/components/PartnerMobileCard";
@@ -168,11 +169,9 @@ export default function OpsCommandConsolePage() {
         {/* Top Greeting + Notification Bell */}
         <div className="flex items-center justify-between px-1">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#0F172A] to-[#1E293B] text-xs font-bold text-[#22C55E]">
-              VG
-            </div>
+            <VoltGuardLogoIcon size={36} className="shadow-sm" />
             <div className="leading-tight">
-              <div className="text-[11px] text-slate-400">Welcome back,</div>
+              <div className="text-[11px] text-slate-400">VoltGuard Ops</div>
               <div className="text-[13px] font-bold text-slate-900">Ops Team!</div>
             </div>
           </Link>

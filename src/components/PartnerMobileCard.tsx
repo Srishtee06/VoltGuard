@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useVoltGuard } from "@/lib/context";
 import { speakGuidedText } from "@/lib/hindi-speech";
+import { VoltGuardLogoIcon } from "./BrandMark";
 
 interface PartnerMobileCardProps {
   stationId?: string;
@@ -74,7 +75,10 @@ export function PartnerMobileCard({ stationId, compact = false }: PartnerMobileC
     >
       {/* Phone Notch Header */}
       <div className="flex items-center justify-between bg-white px-5 pb-2 pt-3 text-[11px] font-bold text-slate-900">
-        <span>9:41</span>
+        <span className="inline-flex items-center gap-1.5">
+          <VoltGuardLogoIcon size={15} />
+          <span>9:41</span>
+        </span>
         <span className="h-4 w-20 rounded-full bg-[#111827]" />
         <span className="font-mono text-[10px] text-emerald-600">5G</span>
       </div>
